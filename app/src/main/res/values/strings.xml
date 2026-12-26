@@ -1,0 +1,73 @@
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="cd_history">Calculation history</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_account">Google account</string>
+    <string name="cd_account_signed_in">Google account, signed in</string>
+    <string name="cd_expand_scientific">Expand scientific functions</string>
+    <string name="cd_collapse_scientific">Collapse scientific functions</string>
+    <string name="cd_backspace">Delete</string>
+    <string name="cd_clear">All clear</string>
+    <string name="cd_equals">Equals</string>
+    <string name="cd_copy_result">Copy result</string>
+    <string name="cd_delete_item">Delete calculation</string>
+    <string name="cd_add_note">Add note</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_pull_history">Drag down for history</string>
+    <string name="cd_signed_in_avatar">Profile photo</string>
+
+    <string name="menu_history">History</string>
+    <string name="menu_choose_theme">Choose theme</string>
+    <string name="menu_account">Google Account</string>
+    <string name="menu_sign_in">Sign in with Google</string>
+    <string name="menu_sign_out">Sign out</string>
+    <string name="menu_clear_history">Clear history</string>
+
+    <string name="theme_dialog_title">Choose theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_save">Save</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_dismiss">Dismiss</string>
+
+    <string name="history_title">History</string>
+    <string name="history_empty_title">No calculations yet</string>
+    <string name="history_empty_subtitle">Calculations you evaluate will appear here.</string>
+    <string name="history_today">Today</string>
+    <string name="history_yesterday">Yesterday</string>
+    <string name="history_current_session">This session</string>
+    <string name="history_synced_label">Synced with Google</string>
+    <string name="history_local_only_label">Local session only</string>
+    <string name="history_sign_in_banner_title">Sync calculation history</string>
+    <string name="history_sign_in_banner_body">Sign in with Google to save and access your calculations across devices.</string>
+    <string name="history_clear_confirm_title">Clear history?</string>
+    <string name="history_clear_confirm_body">All saved calculations will be removed permanently.</string>
+    <string name="history_note_dialog_title">Add label</string>
+    <string name="history_note_hint">e.g. Monthly budget, Trip split</string>
+    <string name="history_recalled_message">Expression loaded</string>
+    <string name="history_copied_message">Copied to clipboard</string>
+
+    <string name="account_title">Google Account</string>
+    <string name="account_sign_in_headline">Sign in with Google</string>
+    <string name="account_sign_in_subtitle">Back up your calculation history and keep your calculator theme and angle mode synced.</string>
+    <string name="account_guest_chip">Using Calculator offline</string>
+    <string name="account_synced_count">%1$d calculations synced</string>
+    <string name="account_cloud_active">Cloud sync active</string>
+    <string name="account_signed_out_toast">Signed out</string>
+    <string name="account_signed_in_toast">Signed in to Google</string>
+    <string name="account_default_name">Google User</string>
+    <string name="account_sign_in_button">Sign in with Google</string>
+    <string name="account_continue_guest">Continue without signing in</string>
+    <string name="account_sync_error">Unable to sync history right now.</string>
+
+    <string name="error_divide_zero">Can\'t divide by 0</string>
+    <string name="error_format">Format error</string>
+    <string name="error_domain">Domain error</string>
+    <string name="error_overflow">Value too large</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Calculator",
+  "description": "Material 3 scientific calculator with Google Sign-In and synced calculation history",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

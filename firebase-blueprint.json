@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Synced calculator display and angle preferences for an authenticated user (no PII stored).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching request.auth.uid."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["SYSTEM", "LIGHT", "DARK"],
+          "description": "Selected theme preference."
+        },
+        "angleMode": {
+          "type": "string",
+          "enum": ["DEG", "RAD"],
+          "description": "Selected trigonometric angle mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on mutation via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "themeMode", "angleMode", "createdAt", "updatedAt"]
+    },
+    "Calculation": {
+      "title": "Calculation",
+      "description": "A single evaluated calculator expression and result synced to the user's cloud history.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching request.auth.uid."
+        },
+        "expression": {
+          "type": "string",
+          "description": "Formatted mathematical expression entered by the user."
+        },
+        "result": {
+          "type": "string",
+          "description": "Formatted evaluation result string."
+        },
+        "angleMode": {
+          "type": "string",
+          "enum": ["DEG", "RAD"],
+          "description": "Angle mode active when the expression was evaluated."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional short label attached by the user to remember the calculation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set on creation via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on mutation via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "expression", "result", "angleMode", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "User-owned calculator preferences document."
+    },
+    "/users/{userId}/calculations/{calcId}": {
+      "schema": { "$ref": "#/entities/Calculation" },
+      "description": "User-owned synced calculation history entries."
+    }
+  }
+}

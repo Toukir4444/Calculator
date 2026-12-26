@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidThemeMode(value) {
+      return value is string && value in ['SYSTEM', 'LIGHT', 'DARK'];
+    }
+
+    function isValidAngleMode(value) {
+      return value is string && value in ['DEG', 'RAD'];
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             isValidThemeMode(data.themeMode) &&
+             isValidAngleMode(data.angleMode) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidCalculation(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.expression is string &&
+             data.expression.size() >= 1 &&
+             data.expression.size() <= 500 &&
+             data.result is string &&
+             data.result.size() >= 1 &&
+             data.result.size() <= 200 &&
+             isValidAngleMode(data.angleMode) &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 120)) &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'themeMode', 'angleMode', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'themeMode', 'angleMode', 'createdAt', 'updatedAt']) &&
+                       isValidUserPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserPreferences(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['themeMode', 'angleMode', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /calculations/{calcId} {
+        allow get: if isOwner(userId) && isValidId(calcId);
+        // User-scoped subcollection: ownership isolated by {userId} wildcard (safe for empty collections)
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(calcId) &&
+                         incoming().keys().hasAll(['userId', 'expression', 'result', 'angleMode', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'expression', 'result', 'angleMode', 'note', 'createdAt', 'updatedAt']) &&
+                         isValidCalculation(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(calcId) &&
+                         isValidCalculation(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['note', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(calcId);
+      }
+    }
+  }
+}
